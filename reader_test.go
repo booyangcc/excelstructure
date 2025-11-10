@@ -89,3 +89,17 @@ func Test_ParseReadWithMultiSheet(t *testing.T) {
 	require.Equal(t, "booyang_sheet1", infos1[0].Name)
 	require.Equal(t, "booyang_sheet2", infos2[0].Name)
 }
+
+
+
+func Test_ParseReadWithSerializer1(t *testing.T) {
+	var anchor []*Anchor
+	p := NewParser()
+	err := p.ReadWithMultiSheet("./test_excel_file/魔域主播与分包标识v4.xlsx", map[string]interface{}{
+		"主播维度表": &anchor,
+	})
+
+	assert.Error(t, err)
+	//require.Equal(t, 112, len(anchor))
+
+}

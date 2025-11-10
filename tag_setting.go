@@ -3,6 +3,7 @@ package excelstructure
 import (
 	"reflect"
 	"strings"
+
 )
 
 const (
@@ -22,6 +23,7 @@ type TagSetting struct {
 	Skip    bool
 	// RegisterSerializer 注册序列化器
 	Serializer string
+	Required   bool
 }
 
 func parseTagSetting(str, sep, kvSep string) map[string]string {
@@ -59,6 +61,7 @@ func parseFieldTagSetting(sliceElemType reflect.Type) map[string]TagSetting {
 			Comment:    kvm["comment"],
 			Skip:       kvm["skip"] == "skip",
 			Serializer: kvm["serializer"],
+			Required: kvm["required"] == "required",
 		}
 		tagFieldMap[field.Name] = tagField
 	}
