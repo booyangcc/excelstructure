@@ -29,6 +29,8 @@ type Parser struct {
 	BoolTrueValues []string
 	// IsCheckEmpty 序列化到结构提的时候是否检测空值如果为空值则报错
 	IsCheckEmpty bool
+    // 是否必填
+	IsRequired bool
 	// IsEmptyFunc 空值校验函数 可自定义空值
 	IsEmptyFunc func(v string) bool
 	// IsCoordinatesABS

@@ -141,6 +141,7 @@ func (p *Parser) parseRowToStruct(
 		tag := field.Tag
 		et := tag.Get(TagName)
 		columnName, df, skip, serializer := field.Name, "", false, "json"
+		require := false
 		if len(et) > 0 {
 			val, ok := tagMap[field.Name]
 			if ok {
@@ -148,6 +149,8 @@ func (p *Parser) parseRowToStruct(
 				df = val.Default
 				skip = val.Skip
 				serializer = val.Serializer
+				require = val.Required
+				
 			}
 		}
 		if skip {
@@ -157,6 +160,10 @@ func (p *Parser) parseRowToStruct(
 		cell, err1 := sheetData.GetCell(rowIndex, columnName)
 		if err1 != nil {
 			return err1
+		}
+
+		if require && cell.IsEmpty {
+			return NewError(p.fileName, p.currentSheetName, cell.Coordinates, ErrorFieldValueEmpty)
 		}
 
 		if p.IsCheckEmpty && cell.IsEmpty {
